@@ -95,8 +95,7 @@ class Proposal(TimeAuditModel):
         return "{}, {}".format(self.title, self.proposal_type)
 
     def is_public(self):
-        # TODO: Fix with proper enum
-        return self.status == 2
+        return self.status == ProposalStatus.PUBLIC
 
     def get_slug(self):
         return slugify(self.title)
